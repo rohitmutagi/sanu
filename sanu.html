@@ -1,0 +1,1285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#291020">
+<title>Happy Birthday Sanu ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine:#3b142e;
+  --deep:#1c0a19;
+  --pink:#f3a8bf;
+  --rose:#df789e;
+  --gold:#e8c58c;
+  --cream:#fff5f1;
+  --muted:#e9cbd8;
+  --glass:rgba(255,255,255,.075);
+  --border:rgba(255,255,255,.15);
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 5%,#71334f 0,transparent 35%),
+    radial-gradient(ellipse at 90% 45%,#592440 0,transparent 35%),
+    linear-gradient(145deg,var(--deep),var(--wine),#160b1b);
+  overflow-x:hidden;
+}
+button {font:inherit;cursor:pointer}
+h1,h2,h3 {font-family:'Playfair Display',serif}
+p {line-height:1.8}
+img {display:block;max-width:100%}
+.hidden {display:none!important}
+.script {font-family:'Great Vibes',cursive;color:var(--pink)}
+.gold {color:var(--gold)}
+.glow {text-shadow:0 0 25px rgba(243,168,191,.5)}
+
+.glass {
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:25px;
+  box-shadow:0 18px 50px rgba(0,0,0,.2);
+}
+
+section {
+  width:min(100% - 30px,850px);
+  margin:auto;
+  padding:62px 0;
+}
+
+.eyebrow,.ll-small {
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:.7rem;
+  font-weight:700;
+  text-align:center;
+  margin-bottom:12px;
+}
+
+.section-title,.ll-title {
+  font-size:clamp(2rem,8vw,3rem);
+  text-align:center;
+  margin-bottom:12px;
+}
+
+.section-subtitle,.ll-subtitle {
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:30px;
+  font-size:.92rem;
+}
+
+.btn {
+  border:0;
+  border-radius:50px;
+  padding:14px 23px;
+  font-weight:700;
+  transition:transform .25s,box-shadow .25s;
+}
+.btn:active {transform:scale(.97)}
+.btn-primary {
+  color:#351328;
+  background:linear-gradient(120deg,#f8d9b0,#ef9fbc);
+  box-shadow:0 8px 28px rgba(235,145,180,.25);
+}
+.btn-outline {
+  color:var(--cream);
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.07);
+}
+
+/* Floating hearts */
+
+#particles,#confetti {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+#particles {z-index:0}
+#confetti {z-index:80}
+.particle {
+  position:absolute;
+  bottom:-35px;
+  opacity:0;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% {transform:translateY(0) rotate(0);opacity:0}
+  15%,85% {opacity:.65}
+  100% {transform:translateY(-110vh) rotate(260deg);opacity:0}
+}
+
+/* Opening screens */
+
+#identityGate,#countdownGate,#intro {
+  min-height:100svh;
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.gate-card,.intro-card,.countdown-card {
+  width:min(100%,470px);
+  padding:38px 24px;
+  text-align:center;
+  border-radius:30px;
+  background:rgba(255,255,255,.075);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  box-shadow:0 25px 70px rgba(0,0,0,.3);
+}
+.gate-heart {
+  font-size:3.5rem;
+  margin-bottom:15px;
+  animation:heartbeat 1.7s infinite;
+}
+@keyframes heartbeat {50% {transform:scale(1.13)}}
+.gate-card h1,.intro-card h1 {
+  font-size:2.5rem;
+  margin-bottom:12px;
+}
+.gate-card p,.intro-card p {
+  color:var(--muted);
+  margin-bottom:25px;
+}
+.gate-buttons {display:grid;gap:13px}
+.intro-card .script {font-size:3.5rem}
+.intro-card h1 {font-size:clamp(2.4rem,10vw,3.5rem)}
+
+.timer {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin:25px 0;
+}
+.time-box {
+  padding:14px 4px;
+  border-radius:15px;
+  background:rgba(255,255,255,.09);
+  border:1px solid var(--border);
+}
+.time-box strong {
+  display:block;
+  color:var(--gold);
+  font-size:1.55rem;
+}
+.time-box span {
+  color:var(--muted);
+  font-size:.62rem;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+/* Main and navigation */
+
+#mainContent {display:none;position:relative;z-index:1}
+nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+  background:rgba(33,13,32,.86);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.brand {
+  font-family:'Great Vibes',cursive;
+  font-size:2rem;
+  color:var(--pink);
+}
+.music-btn {
+  border:1px solid var(--border);
+  background:var(--glass);
+  color:white;
+  border-radius:30px;
+  padding:9px 14px;
+  font-size:.8rem;
+}
+
+/* Hero */
+
+.hero {
+  min-height:83svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:55px 20px;
+  position:relative;
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  background:rgba(239,159,188,.09);
+  filter:blur(45px);
+  z-index:-1;
+}
+.hero .small-label {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:.75rem;
+  margin-bottom:20px;
+}
+.hero h1 {
+  font-size:clamp(3.5rem,15vw,6.5rem);
+  line-height:1;
+  color:#fff1f5;
+  text-shadow:0 5px 35px rgba(245,154,189,.3);
+}
+.hero .script {
+  font-size:clamp(2.6rem,10vw,4.3rem);
+  margin:12px 0;
+}
+.hero p {
+  color:var(--muted);
+  max-width:430px;
+  margin:10px auto 24px;
+}
+.hero-heart {font-size:2.3rem;animation:heartbeat 1.5s infinite}
+.scroll-hint {
+  margin-top:42px;
+  font-size:.7rem;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+/* Birthday greeting */
+
+.message-card {
+  padding:32px 24px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.message-card:before {
+  content:"♡";
+  position:absolute;
+  top:-20px;
+  right:15px;
+  font-size:6rem;
+  color:rgba(255,255,255,.045);
+}
+.message-card h2 {position:relative}
+.message-card p {color:var(--muted);margin-top:14px}
+.message-card .script {font-size:2.4rem;margin-top:20px}
+
+/* Cake */
+
+.cake-card {padding:35px 15px;text-align:center}
+.cake {
+  width:190px;
+  height:170px;
+  margin:35px auto 25px;
+  position:relative;
+}
+.plate {
+  position:absolute;
+  width:205px;
+  height:15px;
+  bottom:0;
+  left:-7px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#b88970,#f4d7b0,#b88970);
+}
+.cake-layer {
+  position:absolute;
+  left:15px;
+  width:160px;
+  border-radius:13px 13px 8px 8px;
+  background:linear-gradient(120deg,#f6b4c6,#c85d86);
+  box-shadow:inset -8px -6px 0 rgba(100,25,55,.12);
+}
+.layer-bottom {height:55px;bottom:14px}
+.layer-top {height:48px;bottom:69px;width:135px;left:27px}
+.icing {
+  position:absolute;
+  left:15px;
+  bottom:108px;
+  width:160px;
+  height:15px;
+  border-radius:12px;
+  background:#fff0e9;
+}
+.candle {
+  position:absolute;
+  width:9px;
+  height:38px;
+  bottom:123px;
+  left:90px;
+  border-radius:5px;
+  background:repeating-linear-gradient(45deg,#fff,#fff 5px,#d77b9a 5px,#d77b9a 10px);
+}
+.flame {
+  position:absolute;
+  width:13px;
+  height:20px;
+  left:-2px;
+  top:-21px;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  background:#ffd36b;
+  box-shadow:0 0 20px #ffad42;
+  animation:flicker .45s infinite alternate;
+}
+@keyframes flicker {to {transform:rotate(-40deg) scale(.8)}}
+.cake-message {color:var(--muted);margin-bottom:20px}
+
+/* Photo galleries */
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.photo-card {
+  position:relative;
+  overflow:hidden;
+  border-radius:19px;
+  border:1px solid rgba(255,255,255,.18);
+  background:var(--glass);
+  aspect-ratio:4/5;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+}
+.photo-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .5s;
+}
+.photo-card:active img {transform:scale(1.05)}
+.photo-caption {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:25px 10px 12px;
+  background:linear-gradient(transparent,rgba(25,8,22,.88));
+  font-size:.83rem;
+  color:white;
+}
+
+/* Reasons */
+
+.reasons {display:grid;gap:12px}
+.reason {
+  display:flex;
+  gap:15px;
+  align-items:center;
+  padding:18px;
+}
+.reason span {font-size:1.7rem}
+.reason p {color:var(--muted);font-size:.9rem}
+
+/* Wedding surprise */
+
+.wedding-card {
+  padding:25px 19px;
+  text-align:center;
+  overflow:hidden;
+}
+.wedding-teaser {
+  min-height:250px;
+  border:1px solid rgba(232,197,140,.35);
+  border-radius:20px;
+  background:
+    radial-gradient(circle at center,rgba(243,168,191,.2),transparent 65%),
+    linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:25px;
+  margin-bottom:20px;
+}
+.wedding-teaser .big-ring {
+  font-size:4rem;
+  margin-bottom:12px;
+  animation:heartbeat 2s infinite;
+}
+.wedding-teaser h3 {
+  color:var(--gold);
+  font-size:1.5rem;
+  margin-bottom:8px;
+}
+.wedding-teaser p {color:var(--muted);font-size:.9rem}
+.wedding-photo-wrap {
+  display:none;
+  margin-top:20px;
+  animation:revealPhoto .9s ease both;
+}
+.wedding-photo-wrap.show {display:block}
+@keyframes revealPhoto {
+  from {opacity:0;transform:translateY(25px) scale(.96)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+.wedding-photo-wrap img {
+  width:100%;
+  max-height:520px;
+  object-fit:contain;
+  border-radius:18px;
+  border:1px solid rgba(232,197,140,.45);
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+.wedding-caption {
+  color:var(--pink);
+  font-family:'Great Vibes',cursive;
+  font-size:2.5rem;
+  margin-top:15px;
+}
+
+/* Original personal letter */
+
+#sanuLoveLetter {padding-top:65px}
+.envelope-scene {
+  height:160px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:800px;
+  margin:10px 0 18px;
+}
+.envelope {
+  width:190px;
+  height:115px;
+  position:relative;
+  border-radius:7px;
+  background:linear-gradient(145deg,#f6c5d4,#d77b9e);
+  box-shadow:0 14px 35px rgba(0,0,0,.3);
+  transition:transform .7s;
+}
+.envelope:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#f8d8df,#e99ab4);
+  clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);
+  border-radius:7px;
+}
+.envelope-flap {
+  position:absolute;
+  inset:0;
+  background:#f9dce3;
+  clip-path:polygon(0 0,100% 0,50% 62%);
+  transform-origin:top;
+  transition:transform .7s;
+  z-index:2;
+}
+.wax-heart {
+  position:absolute;
+  z-index:3;
+  top:43px;
+  left:calc(50% - 16px);
+  color:#8c244d;
+  font-size:2rem;
+}
+.envelope.open {transform:translateY(15px)}
+.envelope.open .envelope-flap {
+  transform:rotateX(180deg);
+}
+.open-letter-btn {
+  display:block;
+  margin:0 auto 25px;
+  border:0;
+  border-radius:50px;
+  padding:15px 27px;
+  font-weight:700;
+  color:#351328;
+  background:linear-gradient(120deg,#f8d9b0,#ef9fbc);
+  box-shadow:0 8px 28px rgba(235,145,180,.25);
+}
+.letter-paper {
+  display:none;
+  padding:27px 21px;
+  color:#513044;
+  background:linear-gradient(145deg,#fff9ed,#f9e6dc);
+  border:1px solid rgba(232,197,140,.8);
+  border-radius:7px 7px 20px 20px;
+  box-shadow:0 18px 45px rgba(0,0,0,.28);
+  transform-origin:top;
+}
+.letter-paper.show {
+  display:block;
+  animation:paperOpen .9s ease both;
+}
+@keyframes paperOpen {
+  from {opacity:0;transform:translateY(-15px) scaleY(.85)}
+  to {opacity:1;transform:translateY(0) scaleY(1)}
+}
+.paper-top {
+  border-bottom:1px solid rgba(120,65,85,.2);
+  padding-bottom:15px;
+  margin-bottom:20px;
+  text-align:center;
+}
+.dear {
+  font-family:'Great Vibes',cursive;
+  color:#a54d70;
+  font-size:2.6rem;
+}
+.date {
+  color:#a47a75;
+  font-size:.62rem;
+  letter-spacing:2px;
+  margin-top:5px;
+}
+.paper-message p {
+  color:#57394b;
+  font-size:.91rem;
+  line-height:1.9;
+  margin-bottom:17px;
+  white-space:pre-line;
+}
+.paper-message .first-line {
+  color:#a34369;
+  font-family:'Great Vibes',cursive;
+  font-size:2rem;
+}
+.paper-signature {
+  text-align:right;
+  margin-top:20px;
+  border-top:1px solid rgba(120,65,85,.2);
+  padding-top:15px;
+}
+.sign-heart {font-size:1.5rem}
+.sign-text {
+  font-family:'Great Vibes',cursive;
+  color:#a54d70;
+  font-size:2rem;
+}
+
+/* Love tree */
+
+.tree-card {text-align:center;padding:28px 18px}
+.tree {
+  font-size:5rem;
+  margin:15px 0;
+  animation:sway 3s ease-in-out infinite;
+  transform-origin:bottom;
+}
+@keyframes sway {50% {transform:rotate(4deg)}}
+
+/* Gift */
+
+.gift-card {text-align:center;padding:35px 20px}
+.gift-box {
+  font-size:5rem;
+  display:block;
+  margin:12px auto;
+  animation:heartbeat 1.8s infinite;
+}
+.gift-reveal {color:var(--muted);margin-top:20px;display:none}
+.gift-reveal.show {display:block;animation:revealPhoto .7s ease both}
+
+/* Footer */
+
+footer {
+  text-align:center;
+  padding:40px 15px 55px;
+  color:var(--muted);
+  font-size:.85rem;
+}
+footer .script {font-size:2.5rem}
+
+/* Popups */
+
+#photoViewer,#secretPopup {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+  background:rgba(12,5,15,.96);
+}
+#photoViewer img {
+  max-width:100%;
+  max-height:85svh;
+  object-fit:contain;
+  border-radius:15px;
+}
+#closeViewer {
+  position:absolute;
+  top:20px;
+  right:20px;
+  border:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.15);
+  color:white;
+  font-size:1.4rem;
+  width:42px;
+  height:42px;
+}
+.secret-box {
+  max-width:380px;
+  width:100%;
+  text-align:center;
+  padding:30px 22px;
+}
+.secret-box p {color:var(--muted);margin:15px 0}
+
+/* Confetti */
+
+.confetti-piece {
+  position:absolute;
+  top:-20px;
+  width:9px;
+  height:13px;
+  animation:fall 3.5s linear forwards;
+}
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(700deg);opacity:0}
+}
+
+/* Scroll reveal */
+
+.reveal {
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s,transform .7s;
+}
+.reveal.visible {opacity:1;transform:translateY(0)}
+
+@media(min-width:650px) {
+  .gallery {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .reasons {grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<div id="confetti"></div>
+
+<!-- WHO IS VISITING? -->
+<div id="identityGate">
+  <div class="gate-card">
+    <div class="gate-heart">💗</div>
+    <div class="eyebrow">A little surprise awaits</div>
+    <h1>Who's here?</h1>
+    <p>This little world was made with love. Choose your name to enter.</p>
+    <div class="gate-buttons">
+      <button class="btn btn-primary" onclick="openAsRohit()">It's Rohit ❤️</button>
+      <button class="btn btn-outline" onclick="openAsSanika()">It's Sanu 🌸</button>
+    </div>
+    <p style="font-size:.72rem;margin-top:22px;margin-bottom:0">Made with endless love ✨</p>
+  </div>
+</div>
+
+<!-- SANU COUNTDOWN -->
+<div id="countdownGate" class="hidden">
+  <div class="countdown-card glass">
+    <div style="font-size:3.5rem">🎀</div>
+    <div class="eyebrow">Something magical is waiting</div>
+    <h1>Hey, Sanu!</h1>
+    <p style="color:var(--muted)">Your special surprise is getting ready. Come back on your birthday, my girl! ❤️</p>
+    <div class="timer">
+      <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
+      <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
+      <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+      <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+    </div>
+    <div class="script" style="font-size:2rem">Counting every moment... 💕</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div id="intro" class="hidden">
+  <div class="intro-card">
+    <div class="script">For my favourite girl</div>
+    <div style="font-size:3rem;margin:12px">🌷</div>
+    <h1>Happy Birthday<br>Sanika!</h1>
+    <p>A little world, a thousand memories, and one heart that belongs to you.</p>
+    <button class="btn btn-primary" onclick="enterWebsite()">Open Your Surprise 💝</button>
+  </div>
+</div>
+
+<main id="mainContent">
+
+<nav>
+  <div class="brand">For Sanu ♡</div>
+  <button class="music-btn" id="musicButton" onclick="toggleMusic()">♫ Play Music</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="small-label">09 • 12 • 2026</div>
+  <div class="hero-heart">💗</div>
+  <h1>Happy<br>Birthday</h1>
+  <div class="script glow">My Sanu</div>
+  <p>To the girl who makes my ordinary days feel like the most beautiful memories.</p>
+  <button class="btn btn-primary" onclick="document.getElementById('birthdayMessage').scrollIntoView({behavior:'smooth'})">A message for you ↓</button>
+  <div class="scroll-hint">SCROLL DOWN FOR YOUR SURPRISE ✨</div>
+</div>
+
+<!-- MESSAGE -->
+<section id="birthdayMessage" class="reveal">
+  <div class="eyebrow">Today is all about you</div>
+  <div class="message-card glass">
+    <h2 class="section-title">My Baal Pari ❤️</h2>
+    <p>Wish you many more happy returns of the day, my sweetest girl. May your life always be filled with happiness, laughter, love and everything your beautiful heart wishes for.</p>
+    <p>Keep smiling, keep shining and never forget how special you are. You deserve all the beautiful things in this world.</p>
+    <div class="script">Huttu Habbada Hardika Shubhashayagalu! 💕</div>
+  </div>
+</section>
+
+<!-- CAKE -->
+<section class="reveal">
+  <div class="eyebrow">Make a birthday wish</div>
+  <h2 class="section-title">A Cake For You 🎂</h2>
+  <p class="section-subtitle">Close your eyes, make a wish and blow the candles!</p>
+  <div class="cake-card glass">
+    <div class="cake">
+      <div class="plate"></div>
+      <div class="cake-layer layer-bottom"></div>
+      <div class="cake-layer layer-top"></div>
+      <div class="icing"></div>
+      <div class="candle"><div class="flame" id="flame"></div></div>
+    </div>
+    <p class="cake-message" id="cakeMessage">Your wish deserves to come true. 💫</p>
+    <button class="btn btn-primary" id="candleButton" onclick="toggleCandles()">Blow the candles 🕯️</button>
+  </div>
+</section>
+
+<!-- HER PHOTOS -->
+<section class="reveal">
+  <div class="eyebrow">A girl full of magic</div>
+  <h2 class="section-title">My Beautiful Sanu 🌸</h2>
+  <p class="section-subtitle">Every picture has a little piece of my heart.</p>
+  <div class="gallery">
+    <div class="photo-card" onclick="viewPhoto('photos/sanu1.jpg')">
+      <img src="photos/sanu1.jpg" alt="Sanu photo 1">
+      <div class="photo-caption">My pretty girl 💗</div>
+    </div>
+    <div class="photo-card" onclick="viewPhoto('photos/sanu2.jpg')">
+      <img src="photos/sanu2.jpg" alt="Sanu photo 2">
+      <div class="photo-caption">That beautiful smile</div>
+    </div>
+    <div class="photo-card" onclick="viewPhoto('photos/sanu3.jpg')">
+      <img src="photos/sanu3.jpg" alt="Sanu photo 3">
+      <div class="photo-caption">My favourite view</div>
+    </div>
+    <div class="photo-card" onclick="viewPhoto('photos/sanu4.jpg')">
+      <img src="photos/sanu4.jpg" alt="Sanu photo 4">
+      <div class="photo-caption">Always so special ✨</div>
+    </div>
+  </div>
+</section>
+
+<!-- COUPLE MEMORIES -->
+<section class="reveal">
+  <div class="eyebrow">Our little world</div>
+  <h2 class="section-title">Our Beautiful Memories 🥹</h2>
+  <p class="section-subtitle">One year, countless moments, endless love.</p>
+  <div class="gallery">
+    <div class="photo-card" onclick="viewPhoto('photos/sanu5.jpg')">
+      <img src="photos/sanu5.jpg" alt="Our memory 1">
+      <div class="photo-caption">Us, together ❤️</div>
+    </div>
+    <div class="photo-card" onclick="viewPhoto('photos/sanu6.jpg')">
+      <img src="photos/sanu6.jpg" alt="Our memory 2">
+      <div class="photo-caption">A moment to remember</div>
+    </div>
+    <div class="photo-card" onclick="viewPhoto('photos/sanu7.jpg')">
+      <img src="photos/sanu7.jpg" alt="Our memory 3">
+      <div class="photo-caption">My favourite memories</div>
+    </div>
+    <div class="photo-card" onclick="viewPhoto('photos/sanu8.jpg')">
+      <img src="photos/sanu8.jpg" alt="Our memory 4">
+      <div class="photo-caption">Forever my person 💞</div>
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section class="reveal">
+  <div class="eyebrow">A thousand reasons</div>
+  <h2 class="section-title">Why You're Special 💖</h2>
+  <p class="section-subtitle">Some little things that make you my favourite person.</p>
+  <div class="reasons">
+    <div class="reason glass"><span>😊</span><p>Your smile can make even my worst day better.</p></div>
+    <div class="reason glass"><span>🌷</span><p>Your presence makes everything feel beautiful.</p></div>
+    <div class="reason glass"><span>🥹</span><p>Every little memory with you means the world to me.</p></div>
+    <div class="reason glass"><span>❤️</span><p>Because you're you, and that's more than enough.</p></div>
+  </div>
+</section>
+
+<!-- WEDDING PHOTO SURPRISE -->
+<section class="reveal" id="weddingSurprise">
+  <div class="eyebrow">A little dream of ours</div>
+  <h2 class="section-title">Someday... Us 💍</h2>
+  <p class="section-subtitle">Some dreams are too beautiful to reveal immediately...</p>
+
+  <div class="wedding-card glass">
+    <div class="wedding-teaser" id="weddingTeaser">
+      <div class="big-ring">💍</div>
+      <h3>A Little Secret From My Heart</h3>
+      <p>There is a picture waiting here... a little glimpse of a dream I hold close.</p>
+    </div>
+
+    <button class="btn btn-primary" id="weddingButton" onclick="revealWeddingPhoto()">
+      Reveal Our Wedding Dream 💍
+    </button>
+
+    <div class="wedding-photo-wrap" id="weddingPhotoWrap">
+      <img src="photos/sanu9.png" alt="Our wedding dream">
+      <div class="wedding-caption">You & Me, Always ❤️</div>
+      <p style="color:var(--muted);margin-top:12px">
+        One day, I hope we look back at all these little memories
+        and smile at how far we've come. Until then, let's keep
+        choosing each other, one beautiful day at a time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- YOUR PERSONAL LETTER -->
+<section id="sanuLoveLetter" class="reveal">
+  <div class="ll-small">One last surprise</div>
+  <h2 class="ll-title">A Letter For You</h2>
+  <div class="ll-subtitle">Written with all my heart, just for my Sanu...</div>
+
+  <div class="envelope-scene">
+    <div class="envelope" id="sanuEnvelope">
+      <div class="envelope-flap"></div>
+      <div class="wax-heart">♥</div>
+    </div>
+  </div>
+
+  <button class="open-letter-btn" id="sanuOpenBtn" onclick="openSanuLetter()">
+    💌 Open My Letter
+  </button>
+
+  <div class="letter-paper" id="sanuPaper">
+    <div class="paper-top">
+      <div class="dear">My Dear Sanu...</div>
+      <div class="date">A LITTLE PIECE OF MY HEART</div>
+    </div>
+
+    <div class="paper-message">
+      <p class="first-line">Majhi baal pari... ❤️</p>
+
+      <p>Wish you many more happy returns of the day, majhi baal pari! Majhya vaddivsachya khup khup khup hardik shubhechha! Kannada madhe mhantat na, “Huttu Habbada Hardika Shubhashayagalu!” ❤️</p>
+
+      <p>Pilu, apan marriage madhe bhetlo. Kiran dadachya lagnat tevha mi tula first time baghitla. Baal, tula baghitla ki majha heart dak-dak karayla start jhala. First time baghitla ani mi tula baghun veda jhalo. Kiti chhan disat hotis tu tya divshi! Khup mast! Ani tevach mala ani tula dada-vahinichya pathimage tambat vele gift ghyayla jaycha hota 😅😅. Tevha mi tula baghat baslelo. Tikde shoes ghet hote tari pan mi tula baghat baslelo 😜. Tevha kiti chhan cutie disat hotis tu mala! Tya veli konich disat navhta, fakt tuch disat hotis. Tya divshipasun majhya heart madhe tujh prem suru jhala.</p>
+
+      <p>Ani kadhi vahinichya ghari jaycha asla ki mi saglyanchya aadhi ready houn thambat hoto 😁😁😁. Fakt tula baghayla tevdha lamb yet hoto. Ani na, kadhi kadhi mi alo ki tya divshi tu tikde asaychis. Yaar, mala tula bagheparyant manach lagat navhta tikde. Ani chukun tu disli nahis tar khup bejar vataycha mala. Pan tu dislis tar khup khup chhan vataycha.</p>
+
+      <p>Mag jatrela apan bhetlo. Tu sambar gheun alis. Tyachya aadhi tula mi ikdun tikde ashi kartana pahilela. First basli hotis tu, majhi dummy! Mag tula baghat baghat jevlo. Ani na, jatana khup vait vataycha mala. Kadhikadhi mi jat astana tu baher yeun thambaychis. I know ki tu pan mala baghat asaychis, pan acting ashi karaychis ki mi tula baghat nahiye 😜. Pan makdini, mi jau paryant tula baghat basnar!</p>
+
+      <p>Ani mag mainly apla bolna last December madhe suru jhala. Tithun tari khup jorat start jhala apla. Ani next birthday la tu alis mala bhetayla. Tya divshi majhya ghari rahilis. Kiti mast vatla yaar tevha! Tevha tula face-to-face baghitla, eye contact kela. Te sagla mast yaar, khup mast vatla. Tithunch apli love story start jhali — The Love Life Begins! ❤️</p>
+
+      <p>Mag nantar thode problems aale. Mi tula khup satavla, radavla, tari tu majhyasobat rahilis. Mad, asich majhyasobat raha lifetime! I love you so much, Nanu. Ninna tumba preetisuttene! Tu khup mad ahes, Sanu majha...</p>
+    </div>
+
+    <div class="paper-signature">
+      <div class="sign-heart">💗</div>
+      <div class="sign-text">With love...</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOVE TREE -->
+<section class="reveal">
+  <div class="eyebrow">Growing together</div>
+  <h2 class="section-title">Our Little Love Tree 🌳</h2>
+  <div class="tree-card glass">
+    <div class="tree">🌳</div>
+    <p style="color:var(--muted)">
+      One year of memories, and so many more chapters waiting
+      to be written together. May our love keep growing.
+    </p>
+    <div class="script" style="font-size:2.2rem;margin-top:15px">One year down, forever to go 💕</div>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section class="reveal">
+  <div class="eyebrow">One last surprise</div>
+  <h2 class="section-title">A Gift For My Girl 🎁</h2>
+  <div class="gift-card glass">
+    <span class="gift-box">🎁</span>
+    <p style="color:var(--muted);margin-bottom:20px">
+      There is something special waiting for you. Tap to open it!
+    </p>
+    <button class="btn btn-primary" onclick="openGift()">Open Your Gift 💝</button>
+    <div class="gift-reveal" id="giftReveal">
+      <div style="font-size:3rem;margin-bottom:10px">💐</div>
+      <h2 class="gold">My greatest gift is YOU!</h2>
+      <p style="margin-top:12px">
+        No gift in this world can be more precious than the memories
+        and happiness you bring into my life.
+      </p>
+      <div class="script" style="font-size:2.5rem;margin-top:15px">Forever yours, Sanu ❤️</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECRET -->
+<section class="reveal">
+  <div class="tree-card glass">
+    <div class="eyebrow">A tiny secret</div>
+    <h2 class="section-title">One More Thing...</h2>
+    <p style="color:var(--muted);margin-bottom:20px">There is a little secret hidden here. Can you find it?</p>
+    <button class="btn btn-outline" onclick="openSecret()">Tap for a secret 💗</button>
+  </div>
+</section>
+
+<footer>
+  <div class="script">Made with all my love</div>
+  <p style="margin-top:10px">Happy Birthday, Sanu! ❤️</p>
+  <p style="margin-top:8px;font-size:.72rem">09 December 2026 · One beautiful year and counting</p>
+  <div style="font-size:1.4rem;margin-top:18px">♡ ♡ ♡</div>
+</footer>
+
+</main>
+
+<!-- PHOTO VIEWER -->
+<div id="photoViewer" onclick="closePhoto()">
+  <button id="closeViewer" onclick="closePhoto()">×</button>
+  <img id="viewerImage" src="" alt="Full size photo">
+</div>
+
+<!-- SECRET POPUP -->
+<div id="secretPopup" onclick="closeSecret(event)">
+  <div class="secret-box glass" onclick="event.stopPropagation()">
+    <div style="font-size:3.5rem">💌</div>
+    <h2 class="script" style="font-size:3rem">A secret for you</h2>
+    <p>
+      If I had to choose again, in every lifetime and in every world,
+      I would still look for you. You are my favourite hello
+      and my hardest goodbye.
+    </p>
+    <h2 class="gold">I love you, Sanu! ❤️</h2>
+    <button class="btn btn-primary" style="margin-top:20px" onclick="closeSecret()">Awww 🥹</button>
+  </div>
+</div>
+
+<script>
+/* BIRTHDAY DATE */
+const birthdayDate = new Date(2026, 11, 9, 0, 0, 0);
+
+const identityGate = document.getElementById('identityGate');
+const countdownGate = document.getElementById('countdownGate');
+const intro = document.getElementById('intro');
+const mainContent = document.getElementById('mainContent');
+
+let visitor = '';
+let candlesBlown = false;
+let musicPlaying = false;
+let audioContext = null;
+let melodyTimer = null;
+
+/* IDENTITY */
+
+function openAsRohit() {
+  visitor = 'rohit';
+  identityGate.classList.add('hidden');
+  countdownGate.classList.add('hidden');
+  intro.classList.remove('hidden');
+}
+
+function openAsSanika() {
+  visitor = 'sanika';
+  identityGate.classList.add('hidden');
+  checkBirthday();
+}
+
+function enterWebsite() {
+  intro.classList.add('hidden');
+  countdownGate.classList.add('hidden');
+  mainContent.style.display = 'block';
+  window.scrollTo(0,0);
+  celebrate();
+}
+
+/* COUNTDOWN */
+
+function updateCountdown() {
+  const difference = birthdayDate - new Date();
+
+  if (difference <= 0) {
+    ['days','hours','minutes','seconds'].forEach(id => {
+      document.getElementById(id).textContent = '00';
+    });
+    return;
+  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  document.getElementById('days').textContent = String(days).padStart(2,'0');
+  document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('minutes').textContent = String(minutes).padStart(2,'0');
+  document.getElementById('seconds').textContent = String(seconds).padStart(2,'0');
+}
+
+function checkBirthday() {
+  if (new Date() >= birthdayDate) {
+    countdownGate.classList.add('hidden');
+    intro.classList.remove('hidden');
+  } else {
+    intro.classList.add('hidden');
+    countdownGate.classList.remove('hidden');
+    updateCountdown();
+  }
+}
+
+setInterval(() => {
+  updateCountdown();
+  if (visitor === 'sanika' && new Date() >= birthdayDate) {
+    checkBirthday();
+  }
+},1000);
+
+/* CAKE CANDLES */
+
+function toggleCandles() {
+  const flame = document.getElementById('flame');
+  const button = document.getElementById('candleButton');
+  const message = document.getElementById('cakeMessage');
+
+  candlesBlown = !candlesBlown;
+
+  if (candlesBlown) {
+    flame.style.display = 'none';
+    button.textContent = 'Relight candles 🕯️';
+    message.textContent = 'Yay! Your wish has been sent to the universe! ✨';
+    celebrate();
+  } else {
+    flame.style.display = 'block';
+    button.textContent = 'Blow the candles 🕯️';
+    message.textContent = 'Make another beautiful wish, Sanu! 💫';
+  }
+}
+
+/* WEDDING PHOTO REVEAL */
+
+function revealWeddingPhoto() {
+  const photo = document.getElementById('weddingPhotoWrap');
+  const teaser = document.getElementById('weddingTeaser');
+  const button = document.getElementById('weddingButton');
+
+  photo.classList.add('show');
+  teaser.classList.add('hidden');
+  button.classList.add('hidden');
+
+  celebrate();
+
+  setTimeout(() => {
+    photo.scrollIntoView({behavior:'smooth',block:'center'});
+  },250);
+}
+
+/* PERSONAL LETTER */
+
+function openSanuLetter() {
+  const envelope = document.getElementById('sanuEnvelope');
+  const paper = document.getElementById('sanuPaper');
+  const button = document.getElementById('sanuOpenBtn');
+
+  envelope.classList.add('open');
+  button.textContent = '💗 Your letter is open';
+
+  setTimeout(() => {
+    paper.classList.add('show');
+    paper.scrollIntoView({behavior:'smooth',block:'start'});
+    celebrate();
+  },650);
+
+  button.disabled = true;
+}
+
+/* GIFT */
+
+function openGift() {
+  document.getElementById('giftReveal').classList.add('show');
+  celebrate();
+}
+
+/* PHOTO VIEWER */
+
+function viewPhoto(src) {
+  document.getElementById('viewerImage').src = src;
+  document.getElementById('photoViewer').style.display = 'flex';
+}
+
+function closePhoto() {
+  document.getElementById('photoViewer').style.display = 'none';
+}
+
+document.addEventListener('keydown',function(e) {
+  if (e.key === 'Escape') {
+    closePhoto();
+    document.getElementById('secretPopup').style.display = 'none';
+  }
+});
+
+/* SECRET */
+
+function openSecret() {
+  document.getElementById('secretPopup').style.display = 'flex';
+  celebrate();
+}
+
+function closeSecret(event) {
+  if (!event || event.target.id === 'secretPopup' || event.target.tagName === 'BUTTON') {
+    document.getElementById('secretPopup').style.display = 'none';
+  }
+}
+
+/* CONFETTI */
+
+function celebrate() {
+  const container = document.getElementById('confetti');
+  const colors = ['#f3a8bf','#e8c58c','#ffffff','#d878a0','#ffd36b'];
+
+  for (let i=0;i<65;i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random()*100+'%';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDelay = Math.random()*1.5+'s';
+    piece.style.animationDuration = (2.5+Math.random()*2)+'s';
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(),5000);
+  }
+}
+
+/* FLOATING HEARTS */
+
+function createParticles() {
+  const container = document.getElementById('particles');
+  const symbols = ['♡','♥','✦','✨','🌸'];
+
+  for (let i=0;i<17;i++) {
+    const item = document.createElement('span');
+    item.className = 'particle';
+    item.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    item.style.left = Math.random()*100+'%';
+    item.style.fontSize = (12+Math.random()*17)+'px';
+    item.style.animationDuration = (13+Math.random()*14)+'s';
+    item.style.animationDelay = (-Math.random()*20)+'s';
+    container.appendChild(item);
+  }
+}
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ORIGINAL SOFT MELODY */
+
+function toggleMusic() {
+  const button = document.getElementById('musicButton');
+
+  if (musicPlaying) {
+    stopMelody();
+    button.textContent = '♫ Play Music';
+    musicPlaying = false;
+  } else {
+    musicPlaying = true;
+    startMelody();
+    button.textContent = '♫ Pause Music';
+  }
+}
+
+function startMelody() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioCtx) {
+    alert('Audio is not supported in this browser.');
+    musicPlaying = false;
+    return;
+  }
+
+  if (!audioContext) audioContext = new AudioCtx();
+  if (audioContext.state === 'suspended') audioContext.resume();
+
+  const notes = [
+    392,440,523,440,392,330,
+    392,440,523,587,523,440,
+    392,330,349,392,440,392
+  ];
+
+  let index = 0;
+
+  melodyTimer = setInterval(() => {
+    if (!musicPlaying) return;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.value = notes[index % notes.length];
+
+    gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.075,audioContext.currentTime+.04);
+    gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.48);
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start();
+    osc.stop(audioContext.currentTime+.5);
+    index++;
+  },520);
+}
+
+function stopMelody() {
+  if (melodyTimer) clearInterval(melodyTimer);
+  melodyTimer = null;
+}
+
+/* START */
+
+createParticles();
+updateCountdown();
+</script>
+
+</body>
+</html>
